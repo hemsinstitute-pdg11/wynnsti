@@ -725,3 +725,51 @@ body::before{
   .site-header .brand-word,.site-footer .brand-word{clip-path:none;animation:none}
   .site-header .brand-word::after,.site-footer .brand-word::after{display:none}
 }
+
+
+/* Homepage expertise marquee */
+.home-marquee{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  margin:18px 0 54px;
+  padding:17px 0;
+  border-top:1px solid rgba(225,230,239,.10);
+  border-bottom:1px solid rgba(225,230,239,.10);
+  background:linear-gradient(90deg,rgba(255,255,255,.015),rgba(255,255,255,.045),rgba(255,255,255,.015));
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:wynsti-marquee 28s linear infinite;
+  will-change:transform;
+}
+.marquee-group{
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  gap:38px;
+  padding-right:38px;
+  color:rgba(235,239,246,.82);
+  font:700 12px "Space Mono",monospace;
+  letter-spacing:.19em;
+  white-space:nowrap;
+}
+.marquee-group i{
+  color:#aeb5c1;
+  font-style:normal;
+  font-size:13px;
+}
+.home-marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes wynsti-marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:680px){
+  .home-marquee{margin:8px 0 38px;padding:14px 0}
+  .marquee-group{gap:25px;padding-right:25px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none;transform:none}
+  .marquee-group[aria-hidden="true"]{display:none}
+}
