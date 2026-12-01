@@ -690,3 +690,38 @@ body::before{
     -webkit-backdrop-filter:blur(16px);
   }
 }
+
+
+/* WYNSTI wordmark: subtle typing reveal */
+.site-header .brand-word,
+.site-footer .brand-word{
+  position:relative;
+  display:inline-block;
+  white-space:nowrap;
+  clip-path:inset(0 100% 0 0);
+  animation:wynsti-type-reveal 1.05s steps(7,end) .25s forwards;
+}
+.site-header .brand-word::after,
+.site-footer .brand-word::after{
+  content:"";
+  position:absolute;
+  top:12%;
+  right:-5px;
+  width:2px;
+  height:76%;
+  border-radius:1px;
+  background:currentColor;
+  animation:wynsti-caret-blink .85s steps(2,start) infinite;
+}
+@keyframes wynsti-type-reveal{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+@keyframes wynsti-caret-blink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .brand-word,.site-footer .brand-word{clip-path:none;animation:none}
+  .site-header .brand-word::after,.site-footer .brand-word::after{display:none}
+}
