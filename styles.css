@@ -795,3 +795,18 @@ body::before{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-50%,0,0)}
 }
+
+
+/* Continuous marquee: repeated content fills wide screens */
+.home-marquee{width:100%;overflow:hidden}
+.marquee-track{
+  width:max-content;
+  min-width:100%;
+  animation:wynsti-marquee-full 24s linear infinite!important;
+  transform:translate3d(0,0,0);
+}
+.marquee-group{flex:0 0 auto}
+@keyframes wynsti-marquee-full{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-16.666667%,0,0)}
+}
