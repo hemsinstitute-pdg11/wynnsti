@@ -699,7 +699,7 @@ body::before{
   display:inline-block;
   white-space:nowrap;
   clip-path:inset(0 100% 0 0);
-  animation:wynsti-type-reveal 1.05s steps(7,end) .25s forwards;
+  animation:wynsti-type-reveal 1.35s cubic-bezier(.22,.8,.25,1) .2s forwards;
 }
 .site-header .brand-word::after,
 .site-footer .brand-word::after{
