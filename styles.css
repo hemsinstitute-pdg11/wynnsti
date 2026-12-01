@@ -773,3 +773,25 @@ body::before{
   .marquee-track{animation:none;transform:none}
   .marquee-group[aria-hidden="true"]{display:none}
 }
+
+
+/* Seamless continuous marquee loop */
+.home-marquee{overflow:hidden}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  flex-wrap:nowrap;
+  animation:wynsti-marquee-seamless 24s linear infinite!important;
+  transform:translate3d(0,0,0);
+  will-change:transform;
+}
+.marquee-group{
+  flex:0 0 auto;
+}
+.home-marquee:hover .marquee-track{
+  animation-play-state:running!important;
+}
+@keyframes wynsti-marquee-seamless{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
