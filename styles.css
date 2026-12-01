@@ -810,3 +810,8 @@ body::before{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-16.666667%,0,0)}
 }
+
+
+/* Contact CTA icon alignment */
+.header-cta{display:inline-flex;align-items:center;gap:9px}
+.header-cta .cta-icon{display:block;flex:0 0 16px;margin:0;color:var(--accent)}
