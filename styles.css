@@ -646,3 +646,47 @@ body::before{
   body{background-attachment:scroll}
   body::before{position:absolute;min-height:100vh}
 }
+
+/* Seamless navbar: visually integrated with the graphite grid background */
+.site-header{
+  background:transparent!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.site-header.at-home,
+.site-header:not(.at-home){
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.site-header .brand,
+.site-header .nav-link,
+.site-header .header-cta{
+  text-shadow:0 1px 12px rgba(0,0,0,.32);
+}
+.site-header .header-cta{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(235,238,245,.12);
+  box-shadow:none;
+}
+.site-header .header-cta:hover{
+  background:rgba(255,255,255,.10);
+  border-color:rgba(235,238,245,.2);
+}
+.site-header .menu-toggle{
+  background:transparent;
+  border-color:rgba(235,238,245,.12);
+  box-shadow:none;
+}
+@media(max-width:760px){
+  .site-header{background:transparent!important}
+  .site-header .main-nav{
+    background:rgba(13,14,17,.96);
+    border:1px solid rgba(235,238,245,.12);
+    box-shadow:0 16px 36px rgba(0,0,0,.28);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+}
